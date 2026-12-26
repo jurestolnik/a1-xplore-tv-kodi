@@ -1,0 +1,18 @@
+query channelGuide($channelId: ID!, $start: Date!, $duration: Int!) {
+  channel(id: $channelId) {
+    id
+    title
+    events(start: $start, duration: $duration) {
+      itemCount
+      items {
+        id
+        title
+        start
+        end
+        thumbnail(height: 280) {
+          url
+        }
+      }
+    }
+  }
+}

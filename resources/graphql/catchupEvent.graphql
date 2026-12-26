@@ -1,0 +1,23 @@
+mutation catchupEvent($input: CatchupEventInput!) {
+    catchupEvent(input: $input) {
+        playbackInfo {
+            url
+            streamStart
+            streamEnd
+            sessionId
+            event {
+                id
+                channel {
+                    id
+                }
+            }
+            heartbeat {
+                ... on HttpHeartbeat {
+                    url
+                    interval
+                    includeAuthHeaders
+                }
+            }
+        }
+    }
+}

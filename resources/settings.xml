@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+    <category label="Account">
+        <setting id="username" type="text" label="Username (email)" default=""/>
+        <setting id="password" type="text" label="Password" option="hidden" default=""/>
+    </category>
+    <category label="Playback">
+        <setting id="max_bandwidth" type="enum" label="Max bandwidth" values="1 Mbps|2 Mbps|4 Mbps|8 Mbps|16 Mbps|Max" default="5"/>
+    </category>
+    <category label="Hidden" visible="false">
+        <setting id="user_id" type="text" default=""/>
+        <setting id="session_id" type="text" default=""/>
+        <setting id="device_id" type="text" default=""/>
+    </category>
+</settings>

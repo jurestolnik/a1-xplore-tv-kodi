@@ -1,0 +1,33 @@
+query liveTV($channelAfterCursor: String, $firstChannels: Int!, $currentTime: Date!, $logoWidth: Int!, $logoHeight: Int!, $channelListId: ID!) {
+  channelList(id: $channelListId) {
+    id
+    channels(first: $firstChannels, after: $channelAfterCursor) {
+      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      edges {
+        node {
+          id
+          title
+          logo(width: $logoWidth, height: $logoHeight) {
+            url
+          }
+          currentEvent: eventsAt(time: $currentTime, previous: 0, following: 0) {
+            itemCount
+            items {
+              id
+              title
+              start
+              end
+              thumbnail(height: 280) {
+                url
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

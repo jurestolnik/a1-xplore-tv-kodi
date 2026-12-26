@@ -1,0 +1,15 @@
+query getSetupSteps {
+  me {
+    id
+    household {
+      id
+      profiles {
+        items {
+          id
+          name
+          kind
+        }
+      }
+    }
+  }
+}
